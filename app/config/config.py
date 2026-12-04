@@ -13,6 +13,7 @@ SENHA_SFTP     = os.getenv("SENHA_SFTP", "").strip()
 PASTA_ENTRADA      = os.getenv("PASTA_ENTRADA", "").strip()
 PASTA_PROCESSADOS  = os.getenv("PASTA_PROCESSADOS", "").strip()
 PASTA_FALHAS       = os.getenv("PASTA_FALHAS", "").strip()
+TOKEN_API          = os.getenv("TOKEN_API", "").strip()
 
 # API leitura
 LEITOR_PDF_URL   = os.getenv("LEITOR_PDF_URL", "").strip()
