@@ -10,4 +10,8 @@ logging.basicConfig(
 
 app = FastAPI(title="Casa da Moeda - Medicina e Segurança")
 
+@app.get("/")
+def health():
+    return {"status": "ok"}
+
 app.include_router(router, prefix="/api/v1")
