@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/processar-proximo", dependencies=[Depends(validar_token)])
+@router.get("/processar-proximo", dependencies=[Depends(validar_token)])
 def processar_proximo():
     """Busca o próximo PDF no SFTP, extrai o laudo e move o arquivo"""
 
