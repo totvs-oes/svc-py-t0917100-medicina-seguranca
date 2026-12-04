@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["paciente", "exames", "laboratorio"],
+  "properties": {
+    "paciente": {
+      "type": "object",
+      "required": ["nome", "protocolo"],
+      "properties": {
+        "nome":            { "type": "string" },
+        "protocolo":       { "type": "string" },
+        "data_nascimento": { "type": "string", "description": "DD/MM/AAAA" },
+        "idade":           { "type": "integer" },
+        "cpf":             { "type": "string" },
+        "sexo":            { "type": "string", "enum": ["M", "F"] },
+        "convenio":        { "type": "string" },
+        "cadastro":        { "type": "string", "description": "DD/MM/AAAA" },
+        "medico":          { "type": "string" },
+        "emissao":         { "type": "string", "description": "DD/MM/AAAA" }
+      }
+    },
+    "exames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nome", "resultados"],
+        "properties": {
+          "nome":        { "type": "string" },
+          "data_coleta": { "type": "string" },
+          "material":    { "type": "string" },
+          "metodo":      { "type": "string" },
+          "observacao":  { "type": "string" },
+          "resultados": {
+            "type": "object",
+            "description": "Chaves são os sub-grupos do exame (ex: serie_vermelha, hb_sa1c). Para exames sem sub-grupos, usar a chave 'sem_definicao'.",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["resultado"],
+              "properties": {
+                "resultado":       { "type": "string" },
+                "valor_referencia": { "type": "string" }
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": ["resultado"],
+                "properties": {
+                  "resultado":       { "type": "string" },
+                  "valor_referencia": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "laboratorio": {
+      "type": "object",
+      "properties": {
+        "nome":        { "type": "string" },
+        "endereco":    { "type": "string" },
+        "telefone":    { "type": "string" },
+        "site":        { "type": "string" },
+        "responsavel": { "type": "string" }
+      }
+    }
+  }
+}
