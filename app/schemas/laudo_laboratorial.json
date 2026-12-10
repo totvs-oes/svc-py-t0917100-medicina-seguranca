@@ -38,7 +38,7 @@
               "type": "object",
               "required": ["codigo_item_exame_lab", "resultado", "valor_referencia"],
               "properties": {
-                "codigo_item_exame_lab":          { "type": "string", "description": "Nome do item do exame (ex: Eritrócitos, Hemoglobina, Leucócitos, Plaquetas)" },
+                "codigo_item_exame_lab":          { "type": "string", "description": "Nome do item do exame em letras minúsculas, sem acentos e sem espaços extras (ex: eritrocitos, hemoglobina, leucocitos, plaquetas, vcm, hcm)" },
                 "codigo_item_exame_lab_protheus": { "type": ["string", "null"], "default": null, "description": "Código do item no Protheus, preenchido posteriormente" },
                 "resultado":                      { "type": "string", "description": "Valor do resultado. Quando numérico, usar ponto como separador decimal (ex: 4.24, não 4,24)" },
                 "valor_referencia":      { "type": "string", "description": "Faixa de referência para este item" },

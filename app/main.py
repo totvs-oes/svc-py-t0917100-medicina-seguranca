@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI
+
 from app.routes.laudos import router
 
 logging.basicConfig(
