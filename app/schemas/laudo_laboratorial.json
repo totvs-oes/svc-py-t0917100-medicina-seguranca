@@ -42,6 +42,7 @@
                 "codigo_item_exame_lab_protheus": { "type": ["string", "null"], "default": null, "description": "Código do item no Protheus, preenchido posteriormente" },
                 "resultado":                      { "type": "string", "description": "Valor do resultado. Quando numérico, usar ponto como separador decimal (ex: 4.24, não 4,24)" },
                 "valor_referencia":      { "type": "string", "description": "Faixa de referência para este item" },
+                "indicativo_resultado":  { "type": "string", "enum": ["1", "2", ""], "description": "Indicativo do resultado comparando resultado com valor_referencia: '1' = Normal (dentro da faixa ou valor esperado), '2' = Anormal (fora da faixa ou valor diferente do esperado). Enviar vazio '' quando não houver valor_referencia." },
                 "unidade":               { "type": "string", "description": "Unidade de medida (ex: mg/dL, %, 10^6/µL)" },
                 "descri_01":             { "type": "string", "description": "Grupo/categoria do item conforme aparece no laudo (ex: SÉRIE VERMELHA (ERITROGRAMA), SÉRIE BRANCA (LEUCOGRAMA), CONTAGEM DE PLAQUETAS)" }
               },

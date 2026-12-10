@@ -1,316 +1,321 @@
 {
-  "HEMOGRAMA COMPLETO": {
-    "codigo_protheus": "HEMOG",
-    "itens": {
-      "eritrocitos": {
-        "codigo_protheus": 1,
-        "nome_original": "eritrocitos"
-      },
-      "hemoglobina": {
-        "codigo_protheus": 2,
-        "nome_original": "hemoglobina"
-      },
-      "hematocrito": {
-        "codigo_protheus": 3,
-        "nome_original": "hematócrito"
-      },
-      "vcm": {
-        "codigo_protheus": 4,
-        "nome_original": "VCM"
-      },
-      "hcm": {
-        "codigo_protheus": 5,
-        "nome_original": "HCM"
-      },
-      "chcm": {
-        "codigo_protheus": 6,
-        "nome_original": "CHCM"
-      },
-      "rdw": {
-        "codigo_protheus": null,
-        "nome_original": "RDW"
-      },
-      "leucocitos": {
-        "codigo_protheus": 7,
-        "nome_original": "leucócitos"
-      },
-      "neutrofilos": {
-        "codigo_protheus": null,
-        "nome_original": "neutrófilos"
-      },
-      "eosinofilos %": {
-        "codigo_protheus": 10,
-        "nome_original": "eosinófilos %"
-      },
-      "eosinofilos mmm3": {
-        "codigo_protheus": 11,
-        "nome_original": "eosinófilos mmm3"
-      },
-      "basofilos %": {
-        "codigo_protheus": 8,
-        "nome_original": "basófilos %"
-      },
-      "basofilos mm3": {
-        "codigo_protheus": 9,
-        "nome_original": "basófilos mm3"
-      },
-      "linfocitos %": {
-        "codigo_protheus": 20,
-        "nome_original": "linfócitos %"
-      },
-      "linfocitos mm3": {
-        "codigo_protheus": 21,
-        "nome_original": "linfócitos mm3"
-      },
-      "monocitos %": {
-        "codigo_protheus": 22,
-        "nome_original": "monócitos %"
-      },
-      "monocitos mm3": {
-        "codigo_protheus": 23,
-        "nome_original": "monócitos mm3"
-      },
-      "plaquetas": {
-        "codigo_protheus": 24,
-        "nome_original": "plaquetas"
-      },
-      "vpm (volume paquetario medio)": {
-        "codigo_protheus": null,
-        "nome_original": "VPM (volume paquetário médio)"
+  "COD_FORNECE": "018966",
+  "LJ_FORNECE": "01",
+  "CNPJ_CONVENIO": "9557452000143",
+  "exames": {
+    "HEMOGRAMA COMPLETO": {
+      "codigo_protheus": "HEMOG",
+      "itens": {
+        "eritrocitos": {
+          "codigo_protheus": "000001",
+          "nome_original": "eritrocitos"
+        },
+        "hemoglobina": {
+          "codigo_protheus": "000002",
+          "nome_original": "hemoglobina"
+        },
+        "hematocrito": {
+          "codigo_protheus": "000003",
+          "nome_original": "hematócrito"
+        },
+        "vcm": {
+          "codigo_protheus": "000004",
+          "nome_original": "VCM"
+        },
+        "hcm": {
+          "codigo_protheus": "000005",
+          "nome_original": "HCM"
+        },
+        "chcm": {
+          "codigo_protheus": "000006",
+          "nome_original": "CHCM"
+        },
+        "rdw": {
+          "codigo_protheus": null,
+          "nome_original": "RDW"
+        },
+        "leucocitos": {
+          "codigo_protheus": "000007",
+          "nome_original": "leucócitos"
+        },
+        "neutrofilos": {
+          "codigo_protheus": null,
+          "nome_original": "neutrófilos"
+        },
+        "eosinofilos %": {
+          "codigo_protheus": "000010",
+          "nome_original": "eosinófilos %"
+        },
+        "eosinofilos mmm3": {
+          "codigo_protheus": "000011",
+          "nome_original": "eosinófilos mmm3"
+        },
+        "basofilos %": {
+          "codigo_protheus": "000008",
+          "nome_original": "basófilos %"
+        },
+        "basofilos mm3": {
+          "codigo_protheus": "000009",
+          "nome_original": "basófilos mm3"
+        },
+        "linfocitos %": {
+          "codigo_protheus": "000020",
+          "nome_original": "linfócitos %"
+        },
+        "linfocitos mm3": {
+          "codigo_protheus": "000021",
+          "nome_original": "linfócitos mm3"
+        },
+        "monocitos %": {
+          "codigo_protheus": "000022",
+          "nome_original": "monócitos %"
+        },
+        "monocitos mm3": {
+          "codigo_protheus": "000023",
+          "nome_original": "monócitos mm3"
+        },
+        "plaquetas": {
+          "codigo_protheus": "000024",
+          "nome_original": "plaquetas"
+        },
+        "vpm (volume paquetario medio)": {
+          "codigo_protheus": null,
+          "nome_original": "VPM (volume paquetário médio)"
+        }
       }
-    }
-  },
-  "HEMOGLOBINA GLICOSILADA": {
-    "codigo_protheus": "HEMGLI",
-    "itens": {
-      "hemoglobina glicosilada": {
-        "codigo_protheus": null,
-        "nome_original": "hemoglobina glicosilada"
+    },
+    "HEMOGLOBINA GLICOSILADA": {
+      "codigo_protheus": "HEMGLI",
+      "itens": {
+        "hemoglobina glicosilada": {
+          "codigo_protheus": null,
+          "nome_original": "hemoglobina glicosilada"
+        }
       }
-    }
-  },
-  "GLICOSE": {
-    "codigo_protheus": "GLIC.",
-    "itens": {
-      "glicose": {
-        "codigo_protheus": 1,
-        "nome_original": "Glicose"
+    },
+    "GLICOSE": {
+      "codigo_protheus": "GLIC.",
+      "itens": {
+        "glicose": {
+          "codigo_protheus": "000001",
+          "nome_original": "Glicose"
+        }
       }
-    }
-  },
-  "UREIA - SORO": {
-    "codigo_protheus": "UREIA",
-    "itens": {
-      "ureia": {
-        "codigo_protheus": 1,
-        "nome_original": "Ureia"
+    },
+    "UREIA - SORO": {
+      "codigo_protheus": "UREIA",
+      "itens": {
+        "ureia": {
+          "codigo_protheus": "000001",
+          "nome_original": "Ureia"
+        }
       }
-    }
-  },
-  "CREATININA": {
-    "codigo_protheus": "CREAT.",
-    "itens": {
-      "creatinina": {
-        "codigo_protheus": 1,
-        "nome_original": "Creatinina"
+    },
+    "CREATININA": {
+      "codigo_protheus": "CREAT.",
+      "itens": {
+        "creatinina": {
+          "codigo_protheus": "000001",
+          "nome_original": "Creatinina"
+        }
       }
-    }
-  },
-  "ACIDO URICO": {
-    "codigo_protheus": "AC.UR.",
-    "itens": {
-      "acido urico": {
-        "codigo_protheus": null,
-        "nome_original": "Acido Urico"
+    },
+    "ACIDO URICO": {
+      "codigo_protheus": "AC.UR.",
+      "itens": {
+        "acido urico": {
+          "codigo_protheus": null,
+          "nome_original": "Acido Urico"
+        }
       }
-    }
-  },
-  "COLESTEROL TOTAL": {
-    "codigo_protheus": "COL.T.",
-    "itens": {
-      "colesterol total": {
-        "codigo_protheus": null,
-        "nome_original": "Colesterol Total"
+    },
+    "COLESTEROL TOTAL": {
+      "codigo_protheus": "COL.T.",
+      "itens": {
+        "colesterol total": {
+          "codigo_protheus": null,
+          "nome_original": "Colesterol Total"
+        }
       }
-    }
-  },
-  "TRIGLICERIDES": {
-    "codigo_protheus": "TRIGL.",
-    "itens": {
-      "triglicerideos": {
-        "codigo_protheus": 1,
-        "nome_original": "Triglicerideos"
+    },
+    "TRIGLICERIDES": {
+      "codigo_protheus": "TRIGL.",
+      "itens": {
+        "triglicerideos": {
+          "codigo_protheus": "000001",
+          "nome_original": "Triglicerideos"
+        }
       }
-    }
-  },
-  "TRANSAMINASE GLUTAMICA OXALACETICA": {
-    "codigo_protheus": "TGO",
-    "itens": {
-      "transaminase glutamica oxalacetica (tgo)": {
-        "codigo_protheus": null,
-        "nome_original": "TRANSAMINASE GLUTAMICA OXALACETICA (TGO)"
+    },
+    "TRANSAMINASE GLUTAMICA OXALACETICA": {
+      "codigo_protheus": "TGO",
+      "itens": {
+        "transaminase glutamica oxalacetica (tgo)": {
+          "codigo_protheus": null,
+          "nome_original": "TRANSAMINASE GLUTAMICA OXALACETICA (TGO)"
+        }
       }
-    }
-  },
-  "TRANSAMINASE GLUTAMICA PIRUVICA": {
-    "codigo_protheus": "TGP",
-    "itens": {
-      "transaminase glutamica piruvica (tgp)": {
-        "codigo_protheus": null,
-        "nome_original": "TRANSAMINASE GLUTAMICA PIRUVICA (TGP)"
+    },
+    "TRANSAMINASE GLUTAMICA PIRUVICA": {
+      "codigo_protheus": "TGP",
+      "itens": {
+        "transaminase glutamica piruvica (tgp)": {
+          "codigo_protheus": null,
+          "nome_original": "TRANSAMINASE GLUTAMICA PIRUVICA (TGP)"
+        }
       }
-    }
-  },
-  "GAMA GLUTAMIL TRANSFERASE": {
-    "codigo_protheus": "GGT",
-    "itens": {
-      "gama glutamil transferase": {
-        "codigo_protheus": 1,
-        "nome_original": "GAMA GLUTAMIL TRANSFERASE"
+    },
+    "GAMA GLUTAMIL TRANSFERASE": {
+      "codigo_protheus": "GGT",
+      "itens": {
+        "gama glutamil transferase": {
+          "codigo_protheus": "000001",
+          "nome_original": "GAMA GLUTAMIL TRANSFERASE"
+        }
       }
-    }
-  },
-  "PSA TOTAL": {
-    "codigo_protheus": "PSA",
-    "itens": {
-      "psa total": {
-        "codigo_protheus": 1,
-        "nome_original": "PSA TOTAL"
+    },
+    "PSA TOTAL": {
+      "codigo_protheus": "PSA",
+      "itens": {
+        "psa total": {
+          "codigo_protheus": "000001",
+          "nome_original": "PSA TOTAL"
+        }
       }
-    }
-  },
-  "PSA LIVRE": {
-    "codigo_protheus": "PSA L",
-    "itens": {
-      "psa livre": {
-        "codigo_protheus": 1,
-        "nome_original": "PSA LIVRE"
+    },
+    "PSA LIVRE": {
+      "codigo_protheus": "PSA L",
+      "itens": {
+        "psa livre": {
+          "codigo_protheus": "000001",
+          "nome_original": "PSA LIVRE"
+        }
       }
-    }
-  },
-  "URINA TIPO1": {
-    "codigo_protheus": "EAS",
-    "itens": {
-      "cor": {
-        "codigo_protheus": 2,
-        "nome_original": "Cor"
-      },
-      "aspecto": {
-        "codigo_protheus": 3,
-        "nome_original": "Aspecto"
-      },
-      "filamentos": {
-        "codigo_protheus": null,
-        "nome_original": "Filamentos"
-      },
-      "cheiro": {
-        "codigo_protheus": null,
-        "nome_original": "Cheiro"
-      },
-      "ph": {
-        "codigo_protheus": 4,
-        "nome_original": "pH"
-      },
-      "densidade": {
-        "codigo_protheus": 1,
-        "nome_original": "Densidade"
-      },
-      "proteinas": {
-        "codigo_protheus": 5,
-        "nome_original": "Proteínas"
-      },
-      "glicose": {
-        "codigo_protheus": 6,
-        "nome_original": "Glicose"
-      },
-      "corpos cetonicos": {
-        "codigo_protheus": 7,
-        "nome_original": "Corpos Cetônicos"
-      },
-      "nitrito": {
-        "codigo_protheus": 10,
-        "nome_original": "Nitrito"
-      },
-      "bilirrubina": {
-        "codigo_protheus": 8,
-        "nome_original": "Bilirrubina"
-      },
-      "urobilinogenio": {
-        "codigo_protheus": 9,
-        "nome_original": "Urobilinogênio"
-      },
-      "celulas epiteliais": {
-        "codigo_protheus": 15,
-        "nome_original": "Células Epiteliais"
-      },
-      "leucocitos": {
-        "codigo_protheus": 13,
-        "nome_original": "Leucócitos"
-      },
-      "hemaceas": {
-        "codigo_protheus": 12,
-        "nome_original": "Hemáceas"
-      },
-      "cilindros": {
-        "codigo_protheus": 16,
-        "nome_original": "Cilindros"
-      },
-      "cristais": {
-        "codigo_protheus": 20,
-        "nome_original": "Cristais"
-      },
-      "parasitas": {
-        "codigo_protheus": null,
-        "nome_original": "Parasitas"
-      },
-      "outros elementos": {
-        "codigo_protheus": 24,
-        "nome_original": "Outros Elementos"
+    },
+    "URINA TIPO1": {
+      "codigo_protheus": "EAS",
+      "itens": {
+        "cor": {
+          "codigo_protheus": "000002",
+          "nome_original": "Cor"
+        },
+        "aspecto": {
+          "codigo_protheus": "000003",
+          "nome_original": "Aspecto"
+        },
+        "filamentos": {
+          "codigo_protheus": null,
+          "nome_original": "Filamentos"
+        },
+        "cheiro": {
+          "codigo_protheus": null,
+          "nome_original": "Cheiro"
+        },
+        "ph": {
+          "codigo_protheus": "000004",
+          "nome_original": "pH"
+        },
+        "densidade": {
+          "codigo_protheus": "000001",
+          "nome_original": "Densidade"
+        },
+        "proteinas": {
+          "codigo_protheus": "000005",
+          "nome_original": "Proteínas"
+        },
+        "glicose": {
+          "codigo_protheus": "000006",
+          "nome_original": "Glicose"
+        },
+        "corpos cetonicos": {
+          "codigo_protheus": "000007",
+          "nome_original": "Corpos Cetônicos"
+        },
+        "nitrito": {
+          "codigo_protheus": "000010",
+          "nome_original": "Nitrito"
+        },
+        "bilirrubina": {
+          "codigo_protheus": "000008",
+          "nome_original": "Bilirrubina"
+        },
+        "urobilinogenio": {
+          "codigo_protheus": "000009",
+          "nome_original": "Urobilinogênio"
+        },
+        "celulas epiteliais": {
+          "codigo_protheus": "000015",
+          "nome_original": "Células Epiteliais"
+        },
+        "leucocitos": {
+          "codigo_protheus": "000013",
+          "nome_original": "Leucócitos"
+        },
+        "hemaceas": {
+          "codigo_protheus": "000012",
+          "nome_original": "Hemáceas"
+        },
+        "cilindros": {
+          "codigo_protheus": "000016",
+          "nome_original": "Cilindros"
+        },
+        "cristais": {
+          "codigo_protheus": "000020",
+          "nome_original": "Cristais"
+        },
+        "parasitas": {
+          "codigo_protheus": null,
+          "nome_original": "Parasitas"
+        },
+        "outros elementos": {
+          "codigo_protheus": "000024",
+          "nome_original": "Outros Elementos"
+        }
       }
-    }
-  },
-  "CADMIO": {
-    "codigo_protheus": "CADMIO",
-    "itens": {
-      "cadmio": {
-        "codigo_protheus": null,
-        "nome_original": "CADMIO"
+    },
+    "CADMIO": {
+      "codigo_protheus": "CADMIO",
+      "itens": {
+        "cadmio": {
+          "codigo_protheus": null,
+          "nome_original": "CADMIO"
+        }
       }
-    }
-  },
-  "CHUMBO NA URINA": {
-    "codigo_protheus": "ALA-U",
-    "itens": {
-      "chumbo na urina": {
-        "codigo_protheus": null,
-        "nome_original": "CHUMBO NA URINA"
+    },
+    "CHUMBO NA URINA": {
+      "codigo_protheus": "ALA-U",
+      "itens": {
+        "chumbo na urina": {
+          "codigo_protheus": null,
+          "nome_original": "CHUMBO NA URINA"
+        }
       }
-    }
-  },
-  "CHUMBO SANGUE": {
-    "codigo_protheus": "CHB.SG",
-    "itens": {
-      "chumbo sangue": {
-        "codigo_protheus": null,
-        "nome_original": "CHUMBO SANGUE"
+    },
+    "CHUMBO SANGUE": {
+      "codigo_protheus": "CHB.SG",
+      "itens": {
+        "chumbo sangue": {
+          "codigo_protheus": null,
+          "nome_original": "CHUMBO SANGUE"
+        }
       }
-    }
-  },
-  "COBRE": {
-    "codigo_protheus": "COBRE",
-    "itens": {
-      "cobre": {
-        "codigo_protheus": "COBRE",
-        "nome_original": "COBRE"
+    },
+    "COBRE": {
+      "codigo_protheus": "COBRE",
+      "itens": {
+        "cobre": {
+          "codigo_protheus": "COBRE",
+          "nome_original": "COBRE"
+        }
       }
-    }
-  },
-  "NIQUEL": {
-    "codigo_protheus": "NIQUEL",
-    "itens": {
-      "niquel": {
-        "codigo_protheus": "NIQUEL",
-        "nome_original": "NIQUEL"
+    },
+    "NIQUEL": {
+      "codigo_protheus": "NIQUEL",
+      "itens": {
+        "niquel": {
+          "codigo_protheus": "NIQUEL",
+          "nome_original": "NIQUEL"
+        }
       }
     }
   }

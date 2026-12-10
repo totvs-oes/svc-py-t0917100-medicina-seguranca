@@ -11,6 +11,7 @@ def _carregar() -> dict:
     return json.loads(_DEAPARA_PATH.read_text(encoding="utf-8"))
 
 _DEAPARA: dict = _carregar()
+_EXAMES: dict = _DEAPARA.get("exames", _DEAPARA)
 
 
 def _normalizar(texto: str) -> str:
@@ -20,12 +21,12 @@ def _normalizar(texto: str) -> str:
 
 
 def traduzir(laudo: dict) -> dict:
-    """Preenche codigo_exame_lab_protheus e codigo_item_exame_lab_protheus via deapara.json."""
+    """Preenche códigos Protheus e injeta COD_FORNECE/LJ_FORNECE/CNPJ_CONVENIO antes de 'resultado'."""
     # suporta tanto {"exames": [...]} quanto {"resultado": {"exames": [...]}}
     corpo = laudo.get("resultado", laudo)
     for exame in corpo.get("exames", []):
         chave_exame = str(exame.get("codigo_exame_lab", "")).strip().upper()
-        mapa_exame  = _DEAPARA.get(chave_exame, {})
+        mapa_exame  = _EXAMES.get(chave_exame, {})
 
         exame["codigo_exame_lab_protheus"] = mapa_exame.get("codigo_protheus")
 
@@ -45,5 +46,17 @@ def traduzir(laudo: dict) -> dict:
                     "Item sem mapeamento DE-PARA: '%s' (exame: %s)",
                     chave_item, chave_exame,
                 )
+
+    # injeta metadados antes da chave "resultado"
+    if "resultado" in laudo:
+        resultado = laudo.pop("resultado")
+        return {
+            **{k: v for k, v in laudo.items()},
+            "COD_FORNECE":   _DEAPARA.get("COD_FORNECE"),
+            "LJ_FORNECE":    _DEAPARA.get("LJ_FORNECE"),
+            "CNPJ_CONVENIO": _DEAPARA.get("CNPJ_CONVENIO"),
+            "filial":        _DEAPARA.get("LJ_FORNECE"),
+            "resultado": resultado,
+        }
 
     return laudo
