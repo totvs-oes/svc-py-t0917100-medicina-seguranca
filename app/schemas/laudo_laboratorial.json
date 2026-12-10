@@ -25,8 +25,9 @@
         "type": "object",
         "required": ["codigo_exame_lab", "resultados"],
         "properties": {
-          "codigo_exame_lab": { "type": "string", "description": "Nome do exame (ex: HEMOGRAMA COMPLETO, HEMOGLOBINA GLICOSILADA)" },
-          "data_coleta":      { "type": "string" },
+          "codigo_exame_lab":          { "type": "string", "description": "Nome do exame (ex: HEMOGRAMA COMPLETO, HEMOGLOBINA GLICOSILADA)" },
+          "codigo_exame_lab_protheus": { "type": ["string", "null"], "default": null, "description": "Código do exame no Protheus, preenchido posteriormente" },
+          "data_coleta":               { "type": "string" },
           "material":         { "type": "string" },
           "metodo":           { "type": "string" },
           "observacao":       { "type": "string" },
@@ -37,8 +38,9 @@
               "type": "object",
               "required": ["codigo_item_exame_lab", "resultado", "valor_referencia"],
               "properties": {
-                "codigo_item_exame_lab": { "type": "string", "description": "Nome do item do exame (ex: Eritrócitos, Hemoglobina, Leucócitos, Plaquetas)" },
-                "resultado":             { "type": "string", "description": "Valor do resultado. Quando numérico, usar ponto como separador decimal (ex: 4.24, não 4,24)" },
+                "codigo_item_exame_lab":          { "type": "string", "description": "Nome do item do exame (ex: Eritrócitos, Hemoglobina, Leucócitos, Plaquetas)" },
+                "codigo_item_exame_lab_protheus": { "type": ["string", "null"], "default": null, "description": "Código do item no Protheus, preenchido posteriormente" },
+                "resultado":                      { "type": "string", "description": "Valor do resultado. Quando numérico, usar ponto como separador decimal (ex: 4.24, não 4,24)" },
                 "valor_referencia":      { "type": "string", "description": "Faixa de referência para este item" },
                 "unidade":               { "type": "string", "description": "Unidade de medida (ex: mg/dL, %, 10^6/µL)" },
                 "descri_01":             { "type": "string", "description": "Grupo/categoria do item conforme aparece no laudo (ex: SÉRIE VERMELHA (ERITROGRAMA), SÉRIE BRANCA (LEUCOGRAMA), CONTAGEM DE PLAQUETAS)" }
