@@ -58,7 +58,7 @@ def gerar() -> None:
         if not exame_lab or not item_lab:
             continue
 
-        chave_exame = str(exame_lab).strip().upper()
+        chave_exame = " ".join(str(exame_lab).split()).upper()
 
         if chave_exame not in exames:
             exames[chave_exame] = {

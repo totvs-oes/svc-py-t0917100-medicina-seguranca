@@ -12,6 +12,8 @@ def _carregar() -> dict:
 
 _DEAPARA: dict = _carregar()
 _EXAMES: dict = _DEAPARA.get("exames", _DEAPARA)
+# índice secundário sem espaços para tolerar variações como "URINA TIPO1" vs "URINA TIPO 1"
+_EXAMES_SEM_ESPACO: dict = {"".join(k.split()): v for k, v in _EXAMES.items()}
 
 
 def _normalizar(texto: str) -> str:
@@ -25,8 +27,8 @@ def traduzir(laudo: dict) -> dict:
     # suporta tanto {"exames": [...]} quanto {"resultado": {"exames": [...]}}
     corpo = laudo.get("resultado", laudo)
     for exame in corpo.get("exames", []):
-        chave_exame = str(exame.get("codigo_exame_lab", "")).strip().upper()
-        mapa_exame  = _EXAMES.get(chave_exame, {})
+        chave_exame = " ".join(str(exame.get("codigo_exame_lab", "")).split()).upper()
+        mapa_exame  = _EXAMES.get(chave_exame) or _EXAMES_SEM_ESPACO.get("".join(chave_exame.split()), {})
 
         exame["codigo_exame_lab_protheus"] = mapa_exame.get("codigo_protheus")
 

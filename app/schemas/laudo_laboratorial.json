@@ -55,11 +55,14 @@
     "laboratorio": {
       "type": "object",
       "properties": {
-        "nome":        { "type": "string" },
-        "endereco":    { "type": "string" },
-        "telefone":    { "type": "string" },
-        "site":        { "type": "string" },
-        "responsavel": { "type": "string" }
+        "nome":             { "type": "string" },
+        "endereco":         { "type": "string" },
+        "telefone":         { "type": "string" },
+        "site":             { "type": "string" },
+        "responsavel":      { "type": "string", "description": "Nome do responsável técnico, sem o número do CRF" },
+        "responsavel_crf":  { "type": "string", "description": "Número do CRF do responsável técnico (ex: CRF-RJ 4469)" },
+        "biologa":          { "type": "string", "description": "Nome da bióloga assinante do laudo, lido da assinatura na última página (pode exigir OCR)" },
+        "crbio_biologa":    { "type": "string", "description": "Número do CRBIO da bióloga (ex: CRBIO 48626-02), lido da assinatura na última página" }
       }
     }
   }
