@@ -58,6 +58,7 @@ def traduzir(laudo: dict) -> dict:
             "LJ_FORNECE":    _DEAPARA.get("LJ_FORNECE"),
             "CNPJ_CONVENIO": _DEAPARA.get("CNPJ_CONVENIO"),
             "filial":        _DEAPARA.get("LJ_FORNECE"),
+            "ID_LAUDO":      _DEAPARA.get("ID_LAUDO"),
             "resultado": resultado,
         }
 

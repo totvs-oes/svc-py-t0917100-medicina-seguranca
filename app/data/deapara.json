@@ -2,6 +2,7 @@
   "COD_FORNECE": "018966",
   "LJ_FORNECE": "01",
   "CNPJ_CONVENIO": "9557452000143",
+  "ID_LAUDO": null,
   "exames": {
     "HEMOGRAMA COMPLETO": {
       "codigo_protheus": "HEMOG",
