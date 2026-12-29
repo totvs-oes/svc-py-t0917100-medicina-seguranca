@@ -49,7 +49,10 @@ def _falha(status_code: int, erro: str, id_laudo: str | None = None) -> JSONResp
 
 
 def _falha_processar(status_code: int, erro: str, id_laudo: str | None = None) -> JSONResponse:
-    enviar_erros(id_laudo, [erro])
+    if id_laudo:
+        _registrar_erros(montar_mensagens({"status": "falha", "ID_LAUDO": id_laudo, "erro": erro}))
+    else:
+        enviar_erros(None, [erro])
     return _falha(status_code, erro, id_laudo)
 
 
