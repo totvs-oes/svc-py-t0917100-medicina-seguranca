@@ -12,7 +12,7 @@ from app.services.deapara_service import traduzir
 from app.services.email_service import enviar_erros
 from app.services.leitor_pdf_service import extrair_laudo
 from app.services.mensagem_service import montar_mensagens
-from app.services.protheus_service import buscar_laudo, enviar_mensagens
+from app.services.protheus_service import buscar_laudo, enviar_mensagens, gravar_resultados
 from app.dependencies import validar_token
 
 logger = logging.getLogger(__name__)
@@ -106,12 +106,14 @@ def traduzir_laudo(laudo: dict):
 
 
 def _ler_resposta(corpo: dict) -> dict:
-    dados = corpo.get("data", corpo)
-    if isinstance(dados, str):
-        try:
-            dados = json.loads(dados)
-        except ValueError:
-            dados = ast.literal_eval(dados)
+    dados = corpo
+    while isinstance(dados, dict) and "data" in dados:
+        dados = dados["data"]
+        if isinstance(dados, str):
+            try:
+                dados = json.loads(dados)
+            except ValueError:
+                dados = ast.literal_eval(dados)
     if not isinstance(dados, dict):
         raise ValueError("O corpo não é um objeto")
     return dados
@@ -126,8 +128,16 @@ def gravar_mensagens(corpo: dict):
     except (ValueError, SyntaxError) as e:
         return _falha(400, str(e))
 
+    resumo = _registrar_erros(mensagens)
+    if resumo["falhas"]:
+        return JSONResponse(status_code=502, content={"status": "falha", **resumo})
+    return {"status": "sucesso", **resumo}
+
+
+def _registrar_erros(mensagens: list[dict]) -> dict:
+    """Grava as mensagens no Protheus e envia o e-mail com todos os erros."""
     if not mensagens:
-        return {"status": "sucesso", "erros": 0, "gravadas": 0, "falhas": [], "email_enviado": False}
+        return {"erros": 0, "gravadas": 0, "falhas": [], "email_enviado": False}
 
     try:
         falhas = enviar_mensagens(mensagens)
@@ -138,12 +148,32 @@ def gravar_mensagens(corpo: dict):
     erros = [f"{m['mensagem']['titulo']} - {m['mensagem']['descricao']}" for m in mensagens]
     erros += [f"Mensagem não gravada no Protheus: {f}" for f in dict.fromkeys(falhas)]
 
-    resumo = {
+    return {
         "erros": len(mensagens),
         "gravadas": len(mensagens) - len(falhas),
         "falhas": falhas,
         "email_enviado": enviar_erros(mensagens[0]["iddoc"], erros),
     }
-    if falhas:
-        return JSONResponse(status_code=502, content={"status": "falha", **resumo})
-    return {"status": "sucesso", **resumo}
+
+
+@router.post("/gravar", dependencies=[Depends(validar_token)])
+def gravar_laudo(corpo: dict):
+    """Grava o laudo no Protheus e registra os erros; erro de gravação não derruba o fluxo."""
+    try:
+        laudo = _ler_resposta(corpo)
+    except (ValueError, SyntaxError) as e:
+        return _falha(400, str(e))
+
+    id_laudo = laudo.get("ID_LAUDO")
+    if not id_laudo or "resultado" not in laudo:
+        enviar_erros(id_laudo, ["Gravação não executada: o corpo não traz ID_LAUDO e resultado"])
+        return _falha(400, "Envie a resposta do /processar (com ID_LAUDO e resultado)", id_laudo)
+
+    try:
+        gravacao = gravar_resultados(laudo)
+    except Exception as e:
+        logger.exception("Falha ao gravar o laudo %s no Protheus", id_laudo)
+        gravacao = {"status": "erro", "mensagem": f"Falha ao chamar a gravação: {e}"}
+
+    mensagens = montar_mensagens({**gravacao, "id_laudo": id_laudo})
+    return {"id_laudo": id_laudo, "gravacao": gravacao, **_registrar_erros(mensagens)}

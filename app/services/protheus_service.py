@@ -9,6 +9,7 @@ from app.config.config import (
 
 _DEPARA = "/CMBDEPAR/api/v1/cmb/mdt/de-para-exames"
 _LAUDOS = "/CMBDOCS/api/v1/cmb/mdt/laudos"
+_RESULTADOS = "/CMBLAUDO/api/v1/cmb/mdt/resultados-exames"
 _MENSAGENS = "/CMBMSG/api/v1/cmb/mdt/mensagens"
 
 
@@ -59,3 +60,24 @@ def enviar_mensagens(mensagens: list[dict]) -> list[str]:
             except httpx.HTTPError as e:
                 falhas.append(f"{corpo['mensagem']['titulo']}: {e}")
     return falhas
+
+
+def gravar_resultados(laudo: dict) -> dict:
+    """Grava os exames; devolve a resposta do Protheus mesmo quando é erro HTTP."""
+    with _cliente() as client:
+        resposta = client.post(_RESULTADOS, json=laudo, timeout=120)
+
+    try:
+        dados = resposta.json()
+    except ValueError:
+        dados = None
+
+    if not isinstance(dados, dict):
+        dados = {"status": "erro", "mensagem": f"HTTP {resposta.status_code} sem JSON na resposta"}
+    elif resposta.is_error:
+        dados = {
+            **dados,
+            "status": "erro",
+            "mensagem": dados.get("mensagem") or dados.get("errorMessage") or f"HTTP {resposta.status_code}",
+        }
+    return dados
