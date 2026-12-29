@@ -1,3 +1,4 @@
+import ast
 import base64
 import binascii
 import json
@@ -8,8 +9,10 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, model_validator
 
 from app.services.deapara_service import traduzir
+from app.services.email_service import enviar_erros
 from app.services.leitor_pdf_service import extrair_laudo
-from app.services.protheus_service import buscar_laudo
+from app.services.mensagem_service import montar_mensagens
+from app.services.protheus_service import buscar_laudo, enviar_mensagens
 from app.dependencies import validar_token
 
 logger = logging.getLogger(__name__)
@@ -45,6 +48,11 @@ def _falha(status_code: int, erro: str, id_laudo: str | None = None) -> JSONResp
     )
 
 
+def _falha_processar(status_code: int, erro: str, id_laudo: str | None = None) -> JSONResponse:
+    enviar_erros(id_laudo, [erro])
+    return _falha(status_code, erro, id_laudo)
+
+
 @router.post("/processar", dependencies=[Depends(validar_token)])
 def processar_laudo(req: ProcessarRequest):
     """Extrai o laudo (PDF recebido em base64 ou buscado no Protheus) e preenche os códigos."""
@@ -52,14 +60,14 @@ def processar_laudo(req: ProcessarRequest):
 
     if not arquivo_base64:
         if not req.id_laudo:
-            return _falha(400, "Informe arquivo_base64 ou id_laudo")
+            return _falha_processar(400, "Informe arquivo_base64 ou id_laudo")
         try:
             registro = buscar_laudo(req.id_laudo)
         except Exception as e:
             logger.exception("Falha ao buscar o laudo %s no Protheus", req.id_laudo)
-            return _falha(502, str(e), req.id_laudo)
+            return _falha_processar(502, str(e), req.id_laudo)
         if not registro:
-            return _falha(404, "Laudo não encontrado no Protheus", req.id_laudo)
+            return _falha_processar(404, "Laudo não encontrado no Protheus", req.id_laudo)
         arquivo_base64 = registro.get("ZCP_PDF64") or ""
         nome_arquivo = nome_arquivo or registro.get("ZCP_NOME")
 
@@ -72,16 +80,16 @@ def processar_laudo(req: ProcessarRequest):
         # o base64 pode chegar com quebras de linha
         conteudo = base64.b64decode("".join(arquivo_base64.split()), validate=True)
     except (binascii.Error, ValueError):
-        return _falha(400, "arquivo_base64 não é um base64 válido", req.id_laudo)
+        return _falha_processar(400, "arquivo_base64 não é um base64 válido", req.id_laudo)
 
     if not conteudo.startswith(b"%PDF"):
-        return _falha(400, "O arquivo enviado não é um PDF", req.id_laudo)
+        return _falha_processar(400, "O arquivo enviado não é um PDF", req.id_laudo)
 
     try:
         laudo = traduzir(extrair_laudo(nome_arquivo, conteudo))
     except Exception as e:
         logger.exception("Falha ao processar %s", nome_arquivo)
-        return _falha(502, str(e), req.id_laudo)
+        return _falha_processar(502, str(e), req.id_laudo)
 
     laudo["ID_LAUDO"] = req.id_laudo
     return laudo
@@ -95,3 +103,47 @@ def traduzir_laudo(laudo: dict):
     except Exception as e:
         logger.exception("Falha ao traduzir laudo")
         return _falha(422, str(e))
+
+
+def _ler_resposta(corpo: dict) -> dict:
+    dados = corpo.get("data", corpo)
+    if isinstance(dados, str):
+        try:
+            dados = json.loads(dados)
+        except ValueError:
+            dados = ast.literal_eval(dados)
+    if not isinstance(dados, dict):
+        raise ValueError("O corpo não é um objeto")
+    return dados
+
+
+@router.post("/mensagens", dependencies=[Depends(validar_token)])
+def gravar_mensagens(corpo: dict):
+    """Recebe a resposta da gravação e registra no Protheus uma mensagem por erro."""
+    try:
+        resposta = _ler_resposta(corpo)
+        mensagens = montar_mensagens(resposta)
+    except (ValueError, SyntaxError) as e:
+        return _falha(400, str(e))
+
+    if not mensagens:
+        return {"status": "sucesso", "erros": 0, "gravadas": 0, "falhas": [], "email_enviado": False}
+
+    try:
+        falhas = enviar_mensagens(mensagens)
+    except Exception as e:
+        logger.exception("Falha ao gravar mensagens no Protheus")
+        falhas = [str(e)] * len(mensagens)
+
+    erros = [f"{m['mensagem']['titulo']} - {m['mensagem']['descricao']}" for m in mensagens]
+    erros += [f"Mensagem não gravada no Protheus: {f}" for f in dict.fromkeys(falhas)]
+
+    resumo = {
+        "erros": len(mensagens),
+        "gravadas": len(mensagens) - len(falhas),
+        "falhas": falhas,
+        "email_enviado": enviar_erros(mensagens[0]["iddoc"], erros),
+    }
+    if falhas:
+        return JSONResponse(status_code=502, content={"status": "falha", **resumo})
+    return {"status": "sucesso", **resumo}
